@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.next/
+*.db
+.env
+.env.local
+data/price-bands/*.csv
+db_export.json

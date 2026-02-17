@@ -1,0 +1,14 @@
+FROM node:20-alpine
+
+WORKDIR /app
+
+COPY package*.json ./
+RUN npm ci
+
+COPY . .
+
+RUN mkdir -p data/price-bands
+
+EXPOSE 3001
+
+CMD ["npx", "tsx", "src/index.ts"]

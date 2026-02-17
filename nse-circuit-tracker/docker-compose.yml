@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "3001:3001"
+    volumes:
+      - backend-data:/app/data
+      - backend-db:/app
+    environment:
+      - PORT=3001
+      - DATABASE_PATH=./circuit_tracker.db
+      - NSE_API_DELAY=2000
+      - CRON_SCHEDULE=0 19 * * 1-5
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:3000"
+    environment:
+      - NEXT_PUBLIC_API_URL=http://backend:3001
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  backend-data:
+  backend-db:
